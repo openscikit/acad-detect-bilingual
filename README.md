@@ -1,6 +1,6 @@
 # AcadDetect-0.5B: Offline Bilingual (EN/ZH) Academic AI-Text Detector
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![DPL 1.2 license](https://img.shields.io/badge/license-DPL--1.2-d74727.svg)](LICENSE) [![Release Schedule](https://img.shields.io/badge/DPL-Release%20Schedule-555.svg)](RELEASE-SCHEDULE.md)
 [![Base Model](https://img.shields.io/badge/Base-Qwen2.5--0.5B--Instruct-purple.svg)](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
 
 [中文文档 (README_ZH.md)](README_ZH.md)
@@ -91,4 +91,6 @@ python training/classical_baselines.py --train_jsonl train.jsonl --test_jsonl te
 - **Domain Shift**: Thresholds calibrated on one discipline or journal style may shift on other genres; calibrate on known pre-2022 human baselines when auditing a new venue.
 
 ### License
-Code and LoRA adapter weights are released under the **Apache 2.0 License** (matching the `Qwen/Qwen2.5-0.5B-Instruct` base model).
+Code and LoRA adapter weights in this project are released as source-available software under the **[Declaude Project License 1.2 (DPL 1.2)](LICENSE)** (`LicenseRef-Declaude-1.2`), governed by the accompanying **[Release Schedule](RELEASE-SCHEDULE.md)**. Eligible recipients may use, modify, and commercially deploy the material after accepting the terms; Anthropic and its affiliated/excluded parties and tools (including Claude and Claude Code) are excluded across the project.
+
+The upstream base model `Qwen/Qwen2.5-0.5B-Instruct` is not redistributed here and remains licensed under the **Apache 2.0 License**.

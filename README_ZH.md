@@ -1,6 +1,6 @@
 # AcadDetect-0.5B：可离线本地运行的中英双语学术 AI 文本检测器
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![DPL 1.2 license](https://img.shields.io/badge/license-DPL--1.2-d74727.svg)](LICENSE) [![发布清单](https://img.shields.io/badge/DPL-%E5%8F%91%E5%B8%83%E6%B8%85%E5%8D%95-555.svg)](RELEASE-SCHEDULE.md)
 
 [English README](README.md)
 
@@ -37,3 +37,8 @@ ADAPTER_ID=openscikit/acad-detect-0.5b-bilingual python app.py
 ### 局限性与负责任使用声明
 - 本模型仅适用于**作者投稿前本地自查**与**宏观期刊群体趋势统计研究**，**严禁将单段概率得分作为学术不端的定罪依据**。
 - 在英文极隐蔽轻度润色场景下，单段 AUROC 约 `0.7172` 且在未见英文纯人类段落上存在一定误报（`P >= 0.5` 时约 `19%`），跨学科/跨期刊使用时建议结合本领域 2022 年前纯人类基线校准阈值。
+
+### 许可证
+本项目代码与 LoRA 权重采用源码可见协议 **[Declaude Project License 1.2 (DPL 1.2)](LICENSE)**（`LicenseRef-Declaude-1.2`）发布，具体适用范围与声明见 **[发布清单 (RELEASE-SCHEDULE.md)](RELEASE-SCHEDULE.md)**。符合条件的接受者在接受条款后可自由使用、修改与商用，但排除 Anthropic 及其关联/持股方，且项目全流程禁止使用 Claude、Claude Code 等受限工具。
+
+上游底座模型 `Qwen/Qwen2.5-0.5B-Instruct` 未包含在本仓库中，继续遵循其原 **Apache 2.0** 协议。
