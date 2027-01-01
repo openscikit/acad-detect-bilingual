@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.joblib
+.env
+.venv/
+venv/
+outputs/
+data_private/
+.DS_Store
