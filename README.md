@@ -6,44 +6,39 @@
 
 [中文文档 (README_ZH.md)](README_ZH.md)
 
-**AcadDetect-0.5B** is a lightweight (~1 GB VRAM in FP16, ~17.6 MB PEFT LoRA adapter), 100% offline **English & Chinese academic AI-text detector** fine-tuned from `Qwen/Qwen2.5-0.5B-Instruct` using **Direct Binary-Logit-BCE**.
-
-**What's New in `v1.1` (All-Round Bilingual Upgrade)**:
-- Trained from the base model on a strictly leak-free **2,568-row multi-regime mix** (`1,168` modern EN/ZH academic pairs + `700` `M4-EN ArXiv` train rows + `700` `HC3-ZH` train rows), while keeping **`M4-ZH` (500 pairs), unseen-LLM English (`test_minimax_en`), and 30 open-access physics articles (2020–2026) 100% unseen OOD**.
-- Resolves the cross-era domain gap: retains strong detection on modern high-stealth academic generation & subtle copy-editing (while reducing unseen English human FPR from `19.2%` to `15.1%` and boosting physics cohort paragraph AUROC from `0.6626` to `0.7523`), and achieves **`0.9878`–`0.9981`** AUROC across classic 2023 public benchmarks—including **`0.9929` AUROC (`0.0%` FPR)** zero-shot on unseen **`M4-ZH`**.
-- **Drop-in Compatible**: Same PEFT LoRA architecture (`r=16`, `alpha=32`, 8.80M trainable parameters); no inference code changes required.
+**AcadDetect-0.5B (`v1.1`)** is a lightweight (~1 GB VRAM in FP16, ~17.6 MB PEFT LoRA adapter), 100% offline **English & Chinese academic AI-text detector** fine-tuned from `Qwen/Qwen2.5-0.5B-Instruct` using **Direct Binary-Logit-BCE**.
 
 ### Why AcadDetect-0.5B?
 - **Privacy-First & Offline**: Runs locally on consumer laptops or 8 GB GPUs (`~1 GB` VRAM in FP16) so unpublished manuscripts and dissertations never leave your machine.
-- **Covers Both Modern Academic Prose & Classic Benchmarks (EN + ZH)**: Handles independent AI generation, subtle surgical AI copy-editing, and classic 2023–2026 bilingual benchmarks in a single 17.6 MB adapter.
+- **All-Round Bilingual Coverage (EN + ZH)**: Trained on a strictly leak-free **2,568-row multi-regime mix** (`1,168` modern EN/ZH academic pairs + `700` `M4-EN ArXiv` train rows + `700` `HC3-ZH` train rows), covering modern high-stealth AI generation, subtle surgical AI copy-editing, and classic public benchmarks in a single 17.6 MB adapter.
 - **Direct Binary-Logit-BCE Recipe**: Replaces full-vocabulary cross-entropy with `BCEWithLogitsLoss(logit('1') - logit('0'))` at the final prompt token, preventing saddle-point collapse on subtle AI-polished text and directly producing calibrated `P(AI)` probabilities.
 
 ### Head-to-Head Benchmark Results (7-Suite Bidirectional Evaluation)
 
-We evaluate **AcadDetect-0.5B `v1.1`** against **`v1.0`** and three widely used open-source detectors (`fakespot-ai/roberta-base-ai-text-detection-v1` 125M, `SuperAnnotate/ai-detector` 355M, and `desklib/ai-text-detector-v1.01` 435M) on the exact same held-out splits (AUROC; FPR/TPR reported at default threshold `P >= 0.5`).
+We evaluate **AcadDetect-0.5B (`v1.1`)** against three widely used open-source detectors (`fakespot-ai/roberta-base-ai-text-detection-v1` 125M, `SuperAnnotate/ai-detector` 355M, and `desklib/ai-text-detector-v1.01` 435M) on the exact same held-out splits (AUROC; FPR/TPR reported at default threshold `P >= 0.5`).
 
 #### 1. Modern High-Stealth Bilingual Academic Suites (Document-Disjoint)
 
-| Evaluation Benchmark | `fakespot` (125M) | `SuperAnnotate` (355M) | `Desklib` (435M) | AcadDetect `v1.0` | **AcadDetect `v1.1` (Current)** |
-|---|---:|---:|---:|---:|---:|
-| **EN Blind Test — Overall (8 unseen papers)** | 0.4222 (FPR 23.3%) | 0.4379 (FPR 49.3%) | 0.5104 (FPR 12.3%) | **0.8533** (FPR 19.2%) | **0.8468** (FPR **15.1%**) |
-| ↳ EN Independent AI Generation (high-stealth) | 0.3303 | 0.3692 | 0.4928 | **0.9893** (TPR 100%) | **0.9728** (TPR **100.0%**) |
-| ↳ EN Subtle Surgical AI Copy-Editing | 0.5142 | 0.5066 | 0.5281 | 0.7172 | **0.7209** |
-| **EN Cross-Generator Blind Test (Unseen LLM, OOD)** | 0.4922 | 0.6133 | 0.5011 | 0.7978 | **0.8083** (Gen 0.9422 / Pol **0.6744**) |
-| **ZH Pre-2023 Dissertations vs AI (Zero-Leak)** | 0.5050 (FPR 99.1%) | 0.3245 (FPR 100%) | 0.4290 (TPR 5.2%) | 0.9993 (FPR 0.0%) | **0.9999** (**0.0% FPR**, TPR 98.4%) |
-| **Open-Access Physics Cohort (30 articles, 2020–2026, OOD)** | Para 0.6404 / Art 0.62 | Para 0.6757 / Art 0.80 | Para 0.6461 / Art 0.60 | Para 0.6626 / **Art 0.93** | **Para 0.7523** ($p=6.9\times 10^{-29}$) / **Art 0.87** ($p=0.0058$) |
+| Evaluation Benchmark | `fakespot` (125M) | `SuperAnnotate` (355M) | `Desklib` (435M) | **AcadDetect-0.5B (`v1.1`)** |
+|---|---:|---:|---:|---:|
+| **EN Blind Test — Overall (8 unseen papers)** | 0.4222 (FPR 23.3%) | 0.4379 (FPR 49.3%) | 0.5104 (FPR 12.3%) | **0.8468** (FPR **15.1%**) |
+| ↳ EN Independent AI Generation (high-stealth) | 0.3303 | 0.3692 | 0.4928 | **0.9728** (TPR **100.0%**) |
+| ↳ EN Subtle Surgical AI Copy-Editing | 0.5142 | 0.5066 | 0.5281 | **0.7209** |
+| **EN Cross-Generator Blind Test (Unseen LLM, OOD)** | 0.4922 | 0.6133 | 0.5011 | **0.8083** (Gen 0.9422 / Pol **0.6744**) |
+| **ZH Pre-2023 Dissertations vs AI (Zero-Leak)** | 0.5050 (FPR 99.1%) | 0.3245 (FPR 100%) | 0.4290 (TPR 5.2%) | **0.9999** (**0.0% FPR**, TPR 98.4%) |
+| **Open-Access Physics Cohort (30 articles, 2020–2026, OOD)** | Para 0.6404 / Art 0.62 | Para 0.6757 / Art 0.80 | Para 0.6461 / Art 0.60 | **Para 0.7523** ($p=6.9\times 10^{-29}$) / **Art 0.87** ($p=0.0058$) |
 
-#### 2. Classic 2023 Public Benchmarks (Zero-Shot OOD & Disjoint Test Splits)
+#### 2. Classic 2023 Public Benchmarks (Disjoint Test Splits & 100% Unseen OOD)
 
-| Public Benchmark | `fakespot` (125M) | `SuperAnnotate` (355M) | `Desklib` (435M) | AcadDetect `v1.0` (Zero-Shot) | **AcadDetect `v1.1` (Current)** |
-|---|---:|---:|---:|---:|---:|
-| **`M4-EN ArXiv`** (400 disjoint test pairs) | 0.9505 (FPR 4.8%) | 0.8878 (FPR 19.2%) | 0.9230 (FPR 9.0%) | 0.2844 | **0.9878** (**FPR 4.0%** / TPR **93.8%**) |
-| **`HC3-ZH`** (400 disjoint test pairs) | 0.5180 (FPR 94.2%) | 0.7206 (FPR 97.8%) | 0.7271 (FPR 25.5%) | 0.1953 | **0.9981** (**FPR 2.25%** / TPR **98.0%**) |
-| **`M4-ZH` (100% Unseen Zero-Shot OOD, 500 pairs)** | 0.5169 (FPR 80.4%) | 0.8006 (FPR 97.6%) | 0.7291 (FPR 26.2%) | 0.1813 | **0.9929** (**FPR 0.0%** / TPR **84.4%**) |
+| Public Benchmark | `fakespot` (125M) | `SuperAnnotate` (355M) | `Desklib` (435M) | **AcadDetect-0.5B (`v1.1`)** |
+|---|---:|---:|---:|---:|
+| **`M4-EN ArXiv`** (400 disjoint test pairs) | 0.9505 (FPR 4.8%) | 0.8878 (FPR 19.2%) | 0.9230 (FPR 9.0%) | **0.9878** (**FPR 4.0%** / TPR **93.8%**) |
+| **`HC3-ZH`** (400 disjoint test pairs) | 0.5180 (FPR 94.2%) | 0.7206 (FPR 97.8%) | 0.7271 (FPR 25.5%) | **0.9981** (**FPR 2.25%** / TPR **98.0%**) |
+| **`M4-ZH` (100% Unseen Zero-Shot OOD, 500 pairs)** | 0.5169 (FPR 80.4%) | 0.8006 (FPR 97.6%) | 0.7291 (FPR 26.2%) | **0.9929** (**FPR 0.0%** / TPR **84.4%**) |
 
 > *Evaluation Protocol Notes*:
-> 1. The three public open-source detectors are evaluated **off-the-shelf** (pretrained public weights) on all 7 suites; `AcadDetect v1.0` was trained only on modern bilingual academic data, whereas `v1.1` adds 350 disjoint training pairs each from `M4-EN ArXiv` and `HC3-ZH`. **`M4-ZH` (500 pairs), `test_minimax_en`, and the 30-article physics cohort are 100% unseen OOD** for `v1.1` (zero rows in train or validation).
-> 2. On the 30-article open-access physics cohort (10 pre-2022 vs 10 2022–2025 vs 10 2026), `v1.1` flagged paragraph rate rises monotonically from `14.7%` (pre-2022, mean `0.1646`) and `20.6%` (2022–2025, mean `0.2178`) to `46.1%` (2026, mean `0.4620`, Mann–Whitney $p = 6.92 \times 10^{-29}$).
+> 1. The three public open-source detectors are evaluated **off-the-shelf** (pretrained public weights) on all 7 suites; `AcadDetect-0.5B v1.1` includes 350 disjoint training pairs each from `M4-EN ArXiv` and `HC3-ZH` alongside modern EN/ZH academic pairs. **`M4-ZH` (500 pairs), `test_minimax_en`, and the 30-article physics cohort are 100% unseen OOD** (zero rows in train or validation).
+> 2. On the 30-article open-access physics cohort (10 pre-2022 vs 10 2022–2025 vs 10 2026), `AcadDetect-0.5B v1.1` flagged paragraph rate rises monotonically from `14.7%` (pre-2022, mean `0.1646`) and `20.6%` (2022–2025, mean `0.2178`) to `46.1%` (2026, mean `0.4620`, Mann–Whitney $p = 6.92 \times 10^{-29}$).
 
 ### Quick Start
 
