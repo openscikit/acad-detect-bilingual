@@ -1,6 +1,6 @@
 # AcadDetect-0.5B: Offline Bilingual (EN/ZH) Academic AI-Text Detector
 
-[![DPL 1.2 license](https://img.shields.io/badge/license-DPL--1.2-d74727.svg)](LICENSE) [![Release Schedule](https://img.shields.io/badge/DPL-Release%20Schedule-555.svg)](RELEASE-SCHEDULE.md)
+[![DPL 1.2 license](https://img.shields.io/badge/license-DPL--1.2-d74727.svg)](LICENSE) [![Release Schedule](https://img.shields.io/badge/DPL-Release%20Schedule-555.svg)](RELEASE-SCHEDULE.md) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openscikit/acad-detect-bilingual/blob/main/demo.ipynb)
 [![Base Model](https://img.shields.io/badge/Base-Qwen2.5--0.5B--Instruct-purple.svg)](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
 [![Weights](https://img.shields.io/badge/HuggingFace-v1.1%20Weights-yellow.svg)](https://huggingface.co/OpenSciKit/acad-detect-0.5b-bilingual)
 

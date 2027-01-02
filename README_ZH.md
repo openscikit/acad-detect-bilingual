@@ -1,6 +1,6 @@
 # AcadDetect-0.5B：可离线本地运行的中英双语学术 AI 文本检测器
 
-[![DPL 1.2 license](https://img.shields.io/badge/license-DPL--1.2-d74727.svg)](LICENSE) [![发布清单](https://img.shields.io/badge/DPL-%E5%8F%91%E5%B8%83%E6%B8%85%E5%8D%95-555.svg)](RELEASE-SCHEDULE.md) [![模型权重](https://img.shields.io/badge/HuggingFace-v1.1%20%E6%9D%83%E9%87%8D-yellow.svg)](https://huggingface.co/OpenSciKit/acad-detect-0.5b-bilingual)
+[![DPL 1.2 license](https://img.shields.io/badge/license-DPL--1.2-d74727.svg)](LICENSE) [![发布清单](https://img.shields.io/badge/DPL-%E5%8F%91%E5%B8%83%E6%B8%85%E5%8D%95-555.svg)](RELEASE-SCHEDULE.md) [![模型权重](https://img.shields.io/badge/HuggingFace-v1.1%20%E6%9D%83%E9%87%8D-yellow.svg)](https://huggingface.co/OpenSciKit/acad-detect-0.5b-bilingual) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openscikit/acad-detect-bilingual/blob/main/demo.ipynb)
 
 [English README](README.md)
 
